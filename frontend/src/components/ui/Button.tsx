@@ -30,19 +30,19 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed select-none active:scale-[0.98]';
+      'inline-flex items-center justify-center font-medium rounded-xl transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed select-none active:translate-y-[1.5px]';
 
     const variantStyles: Record<ButtonVariant, string> = {
       primary:
-        'bg-primary text-white hover:bg-[#0c615a] active:bg-[#0a4f49] focus:ring-primary/40 shadow-sm hover:shadow shadow-primary/20',
+        'bg-gradient-to-b from-teal-600 to-primary text-white border-b-[3px] border-teal-900/60 hover:brightness-105 active:border-b focus:ring-primary/40 shadow-[0_6px_14px_-4px_rgba(15,118,110,0.45),inset_0_1px_0_rgba(255,255,255,0.22)]',
       secondary:
-        'bg-secondary text-white hover:bg-[#4338ca] active:bg-[#3730a3] focus:ring-secondary/40 shadow-sm hover:shadow shadow-secondary/20',
+        'bg-gradient-to-b from-indigo-500 to-secondary text-white border-b-[3px] border-indigo-900/60 hover:brightness-105 active:border-b focus:ring-secondary/40 shadow-[0_6px_14px_-4px_rgba(79,70,229,0.45),inset_0_1px_0_rgba(255,255,255,0.22)]',
       danger:
-        'bg-danger text-white hover:bg-[#c7173e] active:bg-[#a61334] focus:ring-danger/40 shadow-sm hover:shadow shadow-danger/20',
+        'bg-gradient-to-b from-rose-500 to-danger text-white border-b-[3px] border-rose-900/60 hover:brightness-105 active:border-b focus:ring-danger/40 shadow-[0_6px_14px_-4px_rgba(225,29,72,0.45),inset_0_1px_0_rgba(255,255,255,0.22)]',
       outline:
-        'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-400 focus:ring-primary/30 shadow-xs',
+        'border border-slate-300 border-b-[3px] border-b-slate-300 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-400 active:border-b focus:ring-primary/30 shadow-[0_4px_10px_-4px_rgba(15,23,42,0.1),inset_0_1px_0_rgba(255,255,255,0.9)]',
       ghost:
-        'text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:ring-slate-300',
+        'text-slate-600 hover:bg-slate-100/90 hover:text-slate-900 focus:ring-slate-300',
     };
 
     const sizeStyles: Record<ButtonSize, string> = {

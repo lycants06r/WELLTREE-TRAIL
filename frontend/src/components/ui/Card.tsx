@@ -40,10 +40,10 @@ export const Card: React.FC<CardProps> = ({
           : undefined
       }
       className={cn(
-        'bg-white rounded-xl border border-slate-200/80 shadow-xs transition-all duration-200',
+        'bg-white/95 rounded-2xl border border-slate-200/85 border-b-2 border-b-slate-300/70 surface-3d transition-all duration-200',
         paddingStyles[padding],
         isClickable &&
-          'cursor-pointer hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-primary/20',
+          'cursor-pointer surface-3d-hover hover:border-slate-300 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-primary/20',
         className
       )}
       {...props}

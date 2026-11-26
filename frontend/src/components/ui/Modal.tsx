@@ -67,7 +67,7 @@ export const Modal: React.FC<ModalProps> = ({
       <div
         ref={modalRef}
         className={cn(
-          'relative w-full bg-white rounded-2xl shadow-2xl border border-slate-200/80 z-10 overflow-hidden transform transition-all',
+          'relative w-full bg-white rounded-2xl border border-slate-200/80 border-b-2 border-b-slate-300/80 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.3),inset_0_1px_0_rgba(255,255,255,0.9)] z-10 overflow-hidden transform transition-all animate-fade-in',
           sizeStyles[size],
           className
         )}

@@ -1,44 +1,83 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  ArrowRight,
+  BrainCircuit,
+  HeartPulse,
+  Lock,
+  Pill,
   Shield,
   ShieldCheck,
-  HeartPulse,
-  UserPlus,
-  Users,
-  FileCheck2,
-  ArrowRight,
   Sparkles,
-  Lock,
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { useAuth } from '../hooks/useAuth';
+import hero3dBg from '../assets/hero-3d-bg.jpg';
+
+const CORE_PILLARS = [
+  {
+    title: 'Family & Consent',
+    description: 'Role-based circles with instant read or full-access revocation.',
+    icon: ShieldCheck,
+    color: 'text-primary bg-teal-50 border-teal-100',
+  },
+  {
+    title: 'Care & Medicines',
+    description: 'Daily dose timelines and 5-minute encrypted report links.',
+    icon: Pill,
+    color: 'text-amber-700 bg-amber-50 border-amber-100',
+  },
+  {
+    title: 'Tri-Engine AI',
+    description: 'Diabetes, Hypertension, and 41-disease symptom triage.',
+    icon: BrainCircuit,
+    color: 'text-secondary bg-indigo-50 border-indigo-100',
+  },
+  {
+    title: '3-Second SOS',
+    description: 'Privacy-first GPS emergency broadcast to family guardians.',
+    icon: HeartPulse,
+    color: 'text-danger bg-rose-50 border-rose-100',
+  },
+];
 
 export const LandingPage: React.FC = () => {
   const { isAuthenticated } = useAuth();
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ x: -y * 12, y: x * 12 });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ x: 0, y: 0 });
+  };
 
   return (
-    <div className="min-h-screen bg-surface-light flex flex-col font-sans selection:bg-teal-500 selection:text-white">
-      {/* 1. Top Navbar */}
-      <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <div className="min-h-screen flex flex-col font-sans selection:bg-teal-500 selection:text-white">
+      {/* Minimal Sticky Glass Navbar */}
+      <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200/80 shadow-[0_4px_20px_-10px_rgba(15,23,42,0.08)]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <Link
             to="/"
             className="flex items-center gap-2.5 transition-opacity hover:opacity-90"
           >
-            <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-primary shadow-2xs">
-              <Shield className="w-5 h-5 text-primary" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-primary text-white flex items-center justify-center shadow-[0_6px_14px_-4px_rgba(15,118,110,0.5)]">
+              <Shield className="w-4 h-4" />
             </div>
-            <span className="font-bold text-lg sm:text-xl bg-gradient-to-r from-primary to-teal-800 bg-clip-text text-transparent tracking-tight">
+            <span className="font-bold text-base sm:text-lg text-slate-900 tracking-tight">
               Family Health Guardian
             </span>
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             {isAuthenticated ? (
               <Link to="/dashboard">
                 <Button variant="primary" size="sm" icon={ArrowRight}>
-                  Go to Dashboard
+                  Dashboard
                 </Button>
               </Link>
             ) : (
@@ -59,235 +98,184 @@ export const LandingPage: React.FC = () => {
         </div>
       </header>
 
-      {/* Main Content Area */}
-      <main className="flex-1">
-        {/* 2. Hero Section */}
-        <section className="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
-          {/* Subtle Background Gradient Accents */}
+      {/* Main Content */}
+      <main className="flex-1 flex flex-col justify-center">
+        {/* Clean Hero with 3D Interactive Card */}
+        <section className="relative overflow-hidden py-14 sm:py-20 px-4 sm:px-6">
           <div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gradient-to-tr from-teal-200/30 via-indigo-200/20 to-teal-100/30 rounded-full blur-3xl -z-10 pointer-events-none"
+            className="absolute inset-0 -z-10 pointer-events-none"
             aria-hidden="true"
-          />
+          >
+            <img
+              src={hero3dBg}
+              alt=""
+              className="w-full h-full object-cover object-center opacity-90"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-surface-light/85 via-surface-light/35 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-surface-light/90 to-transparent" />
+          </div>
 
-          <div className="max-w-4xl mx-auto text-center">
-            {/* Pill Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-primary text-xs sm:text-sm font-semibold mb-6 shadow-2xs">
-              <Sparkles className="w-4 h-4 text-primary animate-pulse" />
-              <span>Next-Gen Healthcare Privacy &amp; Family Hub</span>
-            </div>
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Left: Minimal Copy */}
+            <div className="lg:col-span-6 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-teal-200/80 text-primary text-xs font-semibold mb-6 surface-3d">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Zero-Trust Family Health Hub</span>
+              </div>
 
-            {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.15]">
-              One Family. One Health Center.{' '}
-              <span className="bg-gradient-to-r from-primary via-teal-700 to-secondary bg-clip-text text-transparent block mt-2">
-                One Trusted Guardian.
-              </span>
-            </h1>
+              <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+                One Family.
+                <span className="block">One Health Center.</span>
+                <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent block mt-1">
+                  One Trusted Guardian.
+                </span>
+              </h1>
 
-            {/* Subheading */}
-            <p className="mt-6 text-base sm:text-lg lg:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
-              Securely manage your family's health records with role-based access and granular consent controls.
-            </p>
+              <p className="mt-5 text-base sm:text-lg text-slate-600 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                Private health records, medication schedules, AI risk triage, and
+                3-second GPS SOS—protected by mutual family consent.
+              </p>
 
-            {/* CTAs */}
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              {isAuthenticated ? (
-                <Link to="/dashboard">
-                  <Button size="lg" icon={ArrowRight} className="px-8 shadow-md">
-                    Go to Dashboard
-                  </Button>
-                </Link>
-              ) : (
-                <>
-                  <Link to="/register">
-                    <Button size="lg" icon={ArrowRight} className="px-8 shadow-md">
-                      Get Started
+              <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+                {isAuthenticated ? (
+                  <Link to="/dashboard">
+                    <Button size="lg" icon={ArrowRight} className="px-7">
+                      Go to Dashboard
                     </Button>
                   </Link>
-                  <Link to="/login">
-                    <Button variant="outline" size="lg" className="px-8 bg-white">
-                      Sign In
-                    </Button>
-                  </Link>
-                </>
-              )}
+                ) : (
+                  <>
+                    <Link to="/register">
+                      <Button size="lg" icon={ArrowRight} className="px-7">
+                        Get Started
+                      </Button>
+                    </Link>
+                    <Link to="/login">
+                      <Button variant="outline" size="lg" className="px-7">
+                        Sign In
+                      </Button>
+                    </Link>
+                  </>
+                )}
+              </div>
             </div>
 
-            {/* Trust highlights banner */}
-            <div className="mt-12 flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-slate-500 uppercase tracking-wider">
-              <span className="flex items-center gap-1.5">
-                <Lock className="w-4 h-4 text-primary" /> RLS Data Isolation
-              </span>
-              <span className="hidden sm:inline">&bull;</span>
-              <span className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-primary" /> Mutual Granular Consent
-              </span>
-              <span className="hidden sm:inline">&bull;</span>
-              <span className="flex items-center gap-1.5">
-                <HeartPulse className="w-4 h-4 text-primary" /> Instant Guardian Access
-              </span>
+            {/* Right: Minimal 3D Interactive Perspective Card */}
+            <div className="lg:col-span-6 flex justify-center">
+              <div
+                onMouseMove={handleMouseMove}
+                onMouseLeave={handleMouseLeave}
+                className="w-full max-w-md perspective-1000"
+              >
+                <div
+                  style={{
+                    transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+                  }}
+                  className="preserve-3d transition-transform duration-200 ease-out rounded-3xl bg-white/95 border border-slate-200/90 border-b-4 border-b-slate-300/80 p-7 shadow-[0_28px_60px_-18px_rgba(15,23,42,0.22),inset_0_1px_0_rgba(255,255,255,0.95)]"
+                >
+                  {/* Floating 3D Shield Emblem */}
+                  <div
+                    style={{ transform: 'translateZ(28px)' }}
+                    className="flex items-center justify-between mb-6"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500 to-primary text-white flex items-center justify-center shadow-[0_10px_20px_-6px_rgba(15,118,110,0.55)]">
+                        <Shield className="w-6 h-6" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-bold text-slate-900">
+                          Guardian Vault
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          RLS &amp; ES256 Protected
+                        </p>
+                      </div>
+                    </div>
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <Lock className="w-3 h-3" /> Active
+                    </span>
+                  </div>
+
+                  {/* Three Clean Status Rows */}
+                  <div
+                    style={{ transform: 'translateZ(18px)' }}
+                    className="space-y-3"
+                  >
+                    <div className="flex items-center justify-between rounded-2xl bg-slate-50/90 border border-slate-200/70 px-4 py-3">
+                      <span className="text-xs font-semibold text-slate-700">
+                        Family Consent
+                      </span>
+                      <span className="text-xs font-bold text-primary">
+                        FULL_ACCESS
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between rounded-2xl bg-slate-50/90 border border-slate-200/70 px-4 py-3">
+                      <span className="text-xs font-semibold text-slate-700">
+                        Tri-Engine ML Suite
+                      </span>
+                      <span className="text-xs font-bold text-secondary">
+                        41 Conditions
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between rounded-2xl bg-rose-50/70 border border-rose-200/70 px-4 py-3">
+                      <span className="text-xs font-semibold text-slate-800">
+                        Emergency SOS
+                      </span>
+                      <span className="text-xs font-bold text-danger">
+                        3s GPS Guard
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* 3. Features Grid */}
-        <section className="py-16 sm:py-24 bg-white border-y border-slate-200/80">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <h2 className="text-xs uppercase tracking-widest font-bold text-primary">
-                Built For Complete Privacy
-              </h2>
-              <p className="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                Healthcare coordination without compromising privacy
-              </p>
-              <p className="mt-4 text-base text-slate-500">
-                Designed to give family members total autonomy over who can inspect or modify their personal medical documents.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {/* Feature 1 */}
-              <div className="p-8 rounded-2xl bg-surface-light border border-slate-200/90 shadow-2xs hover:shadow-md transition-all duration-200 hover:-translate-y-1">
-                <div className="w-14 h-14 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center text-primary mb-6 shadow-2xs">
-                  <Shield className="w-7 h-7" />
+        {/* Minimal 4-Card 3D Pillar Strip */}
+        <section className="py-8 pb-16 px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {CORE_PILLARS.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={pillar.title}
+                  className="rounded-2xl bg-white/95 border border-slate-200/85 border-b-2 border-b-slate-300/80 p-5 surface-3d surface-3d-hover"
+                >
+                  <div
+                    className={`w-10 h-10 rounded-xl border flex items-center justify-center mb-3.5 ${pillar.color}`}
+                  >
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h2 className="text-sm font-bold text-slate-900">
+                    {pillar.title}
+                  </h2>
+                  <p className="mt-1 text-xs text-slate-500 leading-relaxed">
+                    {pillar.description}
+                  </p>
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 tracking-tight mb-3">
-                  Role-Based Family Access
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  Organize family members as Admins, Guardians, or Members with distinct permissions.
-                </p>
-              </div>
-
-              {/* Feature 2 */}
-              <div className="p-8 rounded-2xl bg-surface-light border border-slate-200/90 shadow-2xs hover:shadow-md transition-all duration-200 hover:-translate-y-1">
-                <div className="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-secondary mb-6 shadow-2xs">
-                  <ShieldCheck className="w-7 h-7" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 tracking-tight mb-3">
-                  Granular Health Consent
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  Grant, review, and revoke access to health records with full transparency.
-                </p>
-              </div>
-
-              {/* Feature 3 */}
-              <div className="p-8 rounded-2xl bg-surface-light border border-slate-200/90 shadow-2xs hover:shadow-md transition-all duration-200 hover:-translate-y-1">
-                <div className="w-14 h-14 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center text-danger mb-6 shadow-2xs">
-                  <HeartPulse className="w-7 h-7" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 tracking-tight mb-3">
-                  Emergency Guardian Access
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  Designate trusted guardians who can access critical health data when it matters most.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 4. How It Works Section */}
-        <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-surface-light">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <h2 className="text-xs uppercase tracking-widest font-bold text-secondary">
-                Simple &amp; Secure
-              </h2>
-              <p className="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                How Family Health Guardian Works
-              </p>
-              <p className="mt-4 text-base text-slate-500">
-                Three easy steps to establish a trusted circle of care for your loved ones.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-              {/* Step 1 */}
-              <div className="relative bg-white p-8 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col items-center text-center">
-                <div className="absolute -top-4 w-8 h-8 rounded-full bg-primary text-white font-bold text-sm flex items-center justify-center shadow-sm">
-                  1
-                </div>
-                <div className="w-14 h-14 rounded-2xl bg-teal-50 text-primary flex items-center justify-center mb-5 mt-2">
-                  <UserPlus className="w-7 h-7" />
-                </div>
-                <h3 className="text-lg font-bold text-slate-900 mb-2">
-                  Create your account and set up your profile
-                </h3>
-                <p className="text-sm text-slate-500 leading-relaxed">
-                  Register in seconds with email verification and complete your personal health guardian profile details.
-                </p>
-              </div>
-
-              {/* Step 2 */}
-              <div className="relative bg-white p-8 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col items-center text-center">
-                <div className="absolute -top-4 w-8 h-8 rounded-full bg-secondary text-white font-bold text-sm flex items-center justify-center shadow-sm">
-                  2
-                </div>
-                <div className="w-14 h-14 rounded-2xl bg-indigo-50 text-secondary flex items-center justify-center mb-5 mt-2">
-                  <Users className="w-7 h-7" />
-                </div>
-                <h3 className="text-lg font-bold text-slate-900 mb-2">
-                  Create a family group and invite members
-                </h3>
-                <p className="text-sm text-slate-500 leading-relaxed">
-                  Establish custom family circles and assign role permissions (Admin, Guardian, or Member).
-                </p>
-              </div>
-
-              {/* Step 3 */}
-              <div className="relative bg-white p-8 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col items-center text-center">
-                <div className="absolute -top-4 w-8 h-8 rounded-full bg-amber-600 text-white font-bold text-sm flex items-center justify-center shadow-sm">
-                  3
-                </div>
-                <div className="w-14 h-14 rounded-2xl bg-amber-50 text-warning flex items-center justify-center mb-5 mt-2">
-                  <FileCheck2 className="w-7 h-7" />
-                </div>
-                <h3 className="text-lg font-bold text-slate-900 mb-2">
-                  Manage consents and control who sees what
-                </h3>
-                <p className="text-sm text-slate-500 leading-relaxed">
-                  Grant read-only or full access to health records with immediate revocation controls whenever needed.
-                </p>
-              </div>
-            </div>
-
-            {/* Bottom Call to Action */}
-            <div className="mt-16 text-center">
-              <Link to={isAuthenticated ? '/dashboard' : '/register'}>
-                <Button size="lg" icon={ArrowRight} className="shadow-md">
-                  {isAuthenticated ? 'Go to Dashboard' : 'Get Started Now'}
-                </Button>
-              </Link>
-            </div>
+              );
+            })}
           </div>
         </section>
       </main>
 
-      {/* 5. Footer */}
-      <footer className="bg-white border-t border-slate-200/80 py-8 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      {/* Minimal Footer */}
+      <footer className="bg-white/80 backdrop-blur-sm border-t border-slate-200/80 py-6 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <div className="flex items-center gap-2">
-            <Shield className="w-4 h-4 text-primary" />
-            <p>&copy; 2024 Family Health Guardian. All rights reserved.</p>
+            <Shield className="w-3.5 h-3.5 text-primary" />
+            <span>&copy; 2026 Family Health Guardian</span>
           </div>
-
-          <div className="flex items-center gap-6 text-sm">
-            <a
-              href="#"
-              className="text-slate-500 hover:text-primary transition-colors"
-              onClick={(e) => e.preventDefault()}
-            >
-              Privacy Policy
-            </a>
-            <a
-              href="#"
-              className="text-slate-500 hover:text-primary transition-colors"
-              onClick={(e) => e.preventDefault()}
-            >
-              Terms of Service
-            </a>
+          <div className="flex items-center gap-5">
+            <Link to="/login" className="hover:text-primary transition-colors">
+              Sign In
+            </Link>
+            <Link to="/register" className="hover:text-primary transition-colors">
+              Create Account
+            </Link>
           </div>
         </div>
       </footer>
